@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">If Then</string>
+    <string name="qs_tile_label">If Then Engine</string>
+    <string name="device_admin_description">Allows If Then rules to lock your screen immediately (for example, when triggered by a Lost-Device SMS rule).</string>
+    <string name="accessibility_service_description">Optional service enabling App Launch triggers and fallback Screen Lock actions when Device Admin is not used.</string>
+    <string name="engine_channel_name">If Then Background Engine</string>
+    <string name="engine_channel_desc">Minimal status notification shown only when continuous sensor or screen rules are active.</string>
+    <string name="action_channel_name">If Then Rule Execution</string>
+    <string name="action_channel_desc">Temporary notification shown briefly while acquiring GPS location or running emergency alerts.</string>
+    <string name="alert_channel_name">If Then Rule Alerts</string>
+    <string name="alert_channel_desc">Notifications posted by your IF-THEN automation rules.</string>
+    <string name="widget_shortcut_name">If Then Rule Shortcut</string>
+    <string name="widget_shortcut_desc">1-tap home-screen shortcut to run any If Then rule immediately.</string>
+</resources>

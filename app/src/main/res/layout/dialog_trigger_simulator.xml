@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/surface_white"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Simulate Trigger Event"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvSimRuleInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Test rule without needing a second phone."
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="Sender / Secondary Value (e.g. +15551234567)"
+        app:boxBackgroundColor="@color/surface_white">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etSimSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="+15551234567" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:hint="Payload / Message (e.g. HELP LOST PHONE)"
+        app:boxBackgroundColor="@color/surface_white">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etSimPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="HELP LOST PHONE" />
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

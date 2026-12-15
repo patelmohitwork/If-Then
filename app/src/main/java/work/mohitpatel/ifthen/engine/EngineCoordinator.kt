@@ -72,7 +72,7 @@ class EngineCoordinator(
     }
 
     fun engineStatusSummary(): String {
-        if (!securityManager.isEngineEnabled) return "Engine Paused (0 RAM services)"
+        if (!securityManager.isEngineEnabled) return "Engine Paused (0 active services)"
         val types = activeIndex.activeTriggerTypes()
         if (types.isEmpty()) return "Idle — No enabled rules (0 services)"
         val continuous = activeIndex.requiresContinuousService() || securityManager.isPersistentMode

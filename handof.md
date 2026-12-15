@@ -1,7 +1,7 @@
 # Developer & AI Agent Handoff Guide — **If Then** (`work.mohitpatel.ifthen`)
 
 > **Audience**: Software engineers and AI coding agents maintaining, debugging, or extending the **If Then** Android automation application.
-> **Rule of Thumb**: Preserve the **ultra-low / zero-idle-RAM event-driven architecture**, the **Pure White Material 3 Light UI**, **Android 8–16 (`minSdk = 26`, `targetSdk = 36`) compatibility**, and the **`ApiCatalog` ↔ `ApiDocs` 1:1 test contract**.
+> **Rule of Thumb**: Preserve the **low-overhead event-driven architecture (0 persistent foreground services when idle)**, the **Pure White Material 3 Light UI**, **Android 8–16 (`minSdk = 26`, `targetSdk = 36`) compatibility**, and the **`ApiCatalog` ↔ `ApiDocs` 1:1 test contract**.
 
 ---
 

@@ -21,8 +21,8 @@ object AppHelpDialog {
 
         val sections = listOf(
             HelpSection(
-                "1. What If-Then Does & Ultra-Low RAM Engine",
-                "If-Then automates your Android phone using IF → THEN rules with minimal RAM.\n• Event-driven rules (SMS, Calls, Boot, SIM Swap, NFC Tag, Alarms, Notifications) keep 0 app foreground services running while idle.\n• Continuous sensors (Shake, Proximity, Light, Flip, Screen, Geofence) start EngineForegroundService only when enabled.\n• Quick Settings Tile & Home-Screen Rule Widgets let you control rules or run THEN actions in 1 tap with 0 idle RAM."
+                "1. What If-Then Does & Event-Driven Engine",
+                "If-Then automates your Android phone using IF → THEN rules with minimal background footprint.\n• Event-driven rules (SMS, Calls, Boot, SIM Swap, NFC Tag, Alarms, Wi-Fi, Bluetooth) keep 0 app foreground services running while idle.\n• Continuous sensors (Shake, Proximity, Light, Flip, Screen, Geofence) start EngineForegroundService only when enabled.\n• Quick Settings Tile & Home-Screen Rule Widgets let you control rules or run THEN actions in 1 tap without a persistent foreground service."
             ),
             HelpSection(
                 "2. IF Conditions + AND / OR Logic + Pickers",

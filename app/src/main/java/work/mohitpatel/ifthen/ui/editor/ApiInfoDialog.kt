@@ -48,7 +48,7 @@ object ApiInfoDialog {
             badgeText = "IF Block Guide",
             isThen = false,
             whatItDoes = "The IF block defines WHEN your rule activates. You can add one trigger or combine multiple triggers using AND / OR pills.",
-            howCalled = "Event triggers (SMS, Calls, Boot, Alarms) wake the app via Android BroadcastReceivers with 0 idle service RAM. Paired AND conditions (Battery, Screen, Wi-Fi, Time) are checked on-demand.",
+            howCalled = "Event triggers (SMS, Calls, Boot, Alarms) wake the app via Android BroadcastReceivers with no persistent foreground service running while idle. Paired AND conditions (Battery, Screen, Wi-Fi, Time) are checked on-demand.",
             howToUse = "1. Pick an API from the IF list below.\n2. Choose Match Mode (Wildcard * / ?, Contains, Exact, Regex, or Numeric).\n3. Tap the green AND / amber OR pill between multiple conditions to switch logic."
         )
     }

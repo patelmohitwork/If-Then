@@ -122,7 +122,7 @@
             android:turnScreenOn="true"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Zero-idle-RAM NFC Tag Dispatch (enabled only when NFC_TAG rules exist) -->
+        <!-- Event-Driven NFC Tag Dispatch (enabled only when NFC_TAG rules exist) -->
         <activity
             android:name=".service.NfcTriggerActivity"
             android:enabled="false"
@@ -267,7 +267,7 @@
                 android:value="Short-lived execution of user-triggered emergency actions (flashlight strobe, alarm siren, location retrieval) that immediately stops after completion." />
         </service>
 
-        <!-- Quick Settings Tile (Zero idle RAM) -->
+        <!-- Quick Settings Tile (Event-driven; no persistent service) -->
         <service
             android:name=".service.IfThenTileService"
             android:exported="true"
@@ -282,7 +282,7 @@
             </intent-filter>
         </service>
 
-        <!-- 1-Tap Home-Screen Rule Shortcut Widget (Zero idle RAM) -->
+        <!-- 1-Tap Home-Screen Rule Shortcut Widget (Event-driven; no persistent service) -->
         <receiver
             android:name=".widget.RuleShortcutWidgetProvider"
             android:exported="true"

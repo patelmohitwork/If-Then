@@ -53,7 +53,7 @@ object ApiDocs {
     private val triggerDocs: Map<TriggerApiType, ApiDocInfo> = mapOf(
         TriggerApiType.SMS_RECEIVED to ApiDocInfo(
             whatItDoes = "Fires whenever an incoming SMS arrives and matches your text pattern and sender filter.",
-            howItIsCalled = "Event-driven BroadcastReceiver (Telephony.Sms.Intents.SMS_RECEIVED_ACTION). Uses 0 persistent service RAM while idle.",
+            howItIsCalled = "Event-driven BroadcastReceiver (Telephony.Sms.Intents.SMS_RECEIVED_ACTION) — wakes only when an SMS arrives (no persistent service while idle).",
             howToUse = "Set Message Pattern to *LOST* (wildcard) and Sender Filter to * (any device). Enable Trigger Password in Security so strangers cannot trigger it. Populates {sender} and {message}."
         ),
         TriggerApiType.PHONE_CALL_INCOMING to ApiDocInfo(
@@ -158,17 +158,17 @@ object ApiDocs {
         ),
         TriggerApiType.TIME_SCHEDULE to ApiDocInfo(
             whatItDoes = "Triggers at an exact daily time (24h HH:mm).",
-            howItIsCalled = "AlarmManager.setExactAndAllowWhileIdle (zero idle service RAM).",
+            howItIsCalled = "AlarmManager.setExactAndAllowWhileIdle (event-driven wake; no persistent service).",
             howToUse = "Set HH:mm like 22:30 -> THEN Set Ringer Mode SILENT."
         ),
         TriggerApiType.TIME_WINDOW to ApiDocInfo(
             whatItDoes = "Evaluates whether current time is between Start and End (supports overnight like 23:00 to 07:00).",
-            howItIsCalled = "On-demand Calendar time check inside AND/OR chains (0 background RAM).",
+            howItIsCalled = "On-demand Calendar time check inside AND/OR chains (no extra background service).",
             howToUse = "Pair with another IF trigger using AND."
         ),
         TriggerApiType.DATE_WEEKDAY_MONTH to ApiDocInfo(
             whatItDoes = "Matches days of the week (Weekday dropdown checkboxes for Mon–Fri, Sat–Sun, or custom days), specific months (Month dropdown checkboxes for Jan–Dec, Q1–Q4, or 1–12), monthly day numbers (1–31 or LAST), recurring calendar dates (MM-dd like 12-25), or exact dates (yyyy-MM-dd).",
-            howItIsCalled = "Zero-RAM java.time.LocalDate check inside AND/OR rules, or scheduled once daily at Check Time when used standalone via AlarmManager.",
+            howItIsCalled = "On-demand java.time.LocalDate check inside AND/OR rules, or scheduled once daily at Check Time when used standalone via AlarmManager.",
             howToUse = "Pick WEEKDAY or MONTH and use the dropdown checkboxes, or pick DATE / DAY_OF_MONTH. Pair with Exact Scheduled Time using AND for scheduled day/month rules!"
         ),
         TriggerApiType.APP_OPENED to ApiDocInfo(
@@ -178,12 +178,12 @@ object ApiDocs {
         ),
         TriggerApiType.NFC_TAG to ApiDocInfo(
             whatItDoes = "Triggers instantly when you tap any NFC sticker or card (e.g., bedside tag -> DND + dim screen, car tag -> Open Maps + Media).",
-            howItIsCalled = "OS-dispatched NfcTriggerActivity enabled ONLY while at least one NFC rule is active (0 idle RAM and no interference otherwise).",
+            howItIsCalled = "OS-dispatched NfcTriggerActivity enabled ONLY while at least one NFC rule is active (no background service when idle).",
             howToUse = "Leave pattern as * for any tag, tap once to see the Tag UID hex in Execution Logs, or write a text keyword like bedside/car onto an NDEF sticker."
         ),
         TriggerApiType.IF_VARIABLE to ApiDocInfo(
             whatItDoes = "Checks or reacts to a cross-rule persistent variable (e.g., lost_mode == true) stored in SQLite.",
-            howItIsCalled = "Live SQLite lookup in ConditionStateChecker during AND/OR rules, or reactive dispatch when SET_VARIABLE updates it (0 idle RAM).",
+            howItIsCalled = "Live SQLite lookup in ConditionStateChecker during AND/OR rules, or reactive dispatch when SET_VARIABLE updates it (no persistent service).",
             howToUse = "Set Variable Name to lost_mode and Expected Value to true, then pair with Battery <= 15 using AND. Read inside actions with {var:lost_mode}."
         ),
         TriggerApiType.CUSTOM_BROADCAST to ApiDocInfo(

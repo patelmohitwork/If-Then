@@ -459,7 +459,7 @@ object ApiCatalog {
             type = TriggerApiType.NFC_TAG,
             category = ApiCategory.CONNECTIVITY,
             title = "NFC Tag Tapped",
-            subtitle = "NfcAdapter (Zero Idle RAM Intent Dispatch)",
+            subtitle = "NfcAdapter (Event-Driven Intent Dispatch)",
             iconRes = R.drawable.ic_sensors,
             supportsLiveStateCheck = false,
             requiresContinuousService = false,

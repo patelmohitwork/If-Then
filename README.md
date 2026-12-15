@@ -14,7 +14,7 @@
 - **Boolean Chaining & Wildcards**:
   - Combine multiple `IF` conditions and `THEN` actions with `AND` / `OR` (`OR` in `THEN` executes as a fallback when the previous step fails).
   - Supports `*` / `?` wildcard matching with `{capture_1}`–`{capture_5}` and dynamic variables such as `{sender}`, `{sender_name}`, `{message}`, `{lat}`, `{lng}`, `{accuracy}`, `{maps_link}`, `{location_source}`, `{cell_towers}`, `{tower_count}`, `{battery}`, `{wifi_ssid}`, `{storage_free}`, `{uptime}`, `{device_model}`, `{network}`, and `{var:key}`.
-- **Zero-Idle-RAM Event Engine**:
+- **Event-Driven Background Engine (0 Persistent Services While Idle)**:
   - Event-driven triggers rely on OS-dispatched receivers, `AlarmManager`, Notification Listener, Accessibility, Quick Settings Tile, and Home-Screen Shortcuts—keeping foreground services stopped while idle (`EngineCoordinator` dynamically enables/disables manifest components).
   - `EngineForegroundService` runs only when continuous sensor/geofence rules or Persistent Mode are enabled.
 - **Lost-Device Recovery & 3-Tower Cell Fallback**:

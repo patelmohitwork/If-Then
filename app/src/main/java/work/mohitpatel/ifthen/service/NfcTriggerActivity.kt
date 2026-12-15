@@ -14,8 +14,8 @@ import work.mohitpatel.ifthen.engine.TriggerEvent
 import java.nio.charset.Charset
 
 /**
- * Zero-idle-RAM NFC tag entrypoint. Enabled dynamically by EngineCoordinator
- * only when at least one active rule uses TriggerApiType.NFC_TAG.
+ * Event-driven NFC tag entrypoint (no persistent background service). Enabled dynamically
+ * by EngineCoordinator only when at least one active rule uses TriggerApiType.NFC_TAG.
  */
 class NfcTriggerActivity : Activity() {
 
